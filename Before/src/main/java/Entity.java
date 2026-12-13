@@ -50,6 +50,9 @@ public class Entity {
     public static final int TREE_HEALTH_MAX = 3;
     public static final int TREE_HEALTH_MIN = 1;
 
+    public static final String DEMON_KEY = "demon";
+    //im simply gon skip the rest and put it straight into worldmodel bc im tired
+
     // Instance variables
     private final EntityKind kind;
     private final String id;
@@ -212,6 +215,35 @@ public class Entity {
         }
     }
 
+    public boolean moveToDemon(WorldModel world, Entity target, EventScheduler scheduler) {
+        if (this.position.adjacent(target.position)) {
+            Point targetPosition = target.position;
+
+            world.removeEntity(scheduler, target);
+//basically kill guy create demon yaya
+            Entity demon = createDemon(
+                    "demon_" + target.id,
+                    targetPosition,
+                    this.actionPeriod,
+                    this.animationPeriod,
+                    0,
+                    this.images
+            );
+
+            world.addEntity(demon);
+            demon.scheduleActions(scheduler, world, null);
+
+            return true;
+        } else {
+            Point nextPos = this.nextPositionFairy(world, target.position);
+
+            if (!this.position.equals(nextPos)) {
+                world.moveEntity(scheduler, this, nextPos);
+            }
+            return false;
+        }
+    }
+
     public boolean transformSapling(WorldModel world, EventScheduler scheduler, ImageStore imageStore) {
         if (this.health <= 0) {
             Entity stump = createStump(STUMP_KEY + "_" + this.id, this.position, imageStore.getImageList(STUMP_KEY));
@@ -314,6 +346,11 @@ public class Entity {
                 scheduler.scheduleEvent(this, Action.createAnimationAction(this, 0), getAnimationPeriod());
                 break;
 
+            case DEMON:
+                scheduler.scheduleEvent(this, Action.createActivityAction(this,world,imageStore),this.actionPeriod);
+                scheduler.scheduleEvent(this,Action.createAnimationAction(this,0),this.getAnimationPeriod());
+                break;
+
             case TREE:
                 scheduler.scheduleEvent(this, Action.createActivityAction(this, world, imageStore), this.actionPeriod);
                 scheduler.scheduleEvent(this, Action.createAnimationAction(this, 0), getAnimationPeriod());
@@ -359,6 +396,17 @@ public class Entity {
         scheduler.scheduleEvent(this, Action.createActivityAction(this, world, imageStore), this.actionPeriod);
     }
 
+    public void executeDemonActivity(WorldModel world, ImageStore imageStore, EventScheduler scheduler) {
+        Optional<Entity> target = world.findNearest(this.position, new ArrayList<>(List.of(EntityKind.DUDE_FULL,EntityKind.DUDE_NOT_FULL)));
+
+        if (target.isPresent()) {
+            this.moveToDemon(world, target.get(), scheduler);
+        }
+
+        scheduler.scheduleEvent(this, Action.createActivityAction(this, world, imageStore), this.actionPeriod);
+    }
+
+
     public void executeTreeActivity(WorldModel world, ImageStore imageStore, EventScheduler scheduler) {
 
         if (!this.transformPlant(world, scheduler, imageStore)) {
@@ -376,7 +424,7 @@ public class Entity {
 
     public double getAnimationPeriod() {
         return switch (this.kind) {
-            case DUDE_FULL, DUDE_NOT_FULL, OBSTACLE, FAIRY, SAPLING, TREE -> this.animationPeriod;
+            case DUDE_FULL, DUDE_NOT_FULL, OBSTACLE, FAIRY, SAPLING, TREE, DEMON -> this.animationPeriod;
             default ->
                     throw new UnsupportedOperationException(String.format("getAnimationPeriod not supported for %s", this.kind));
         };
@@ -494,4 +542,9 @@ public class Entity {
     public static Entity createDudeFull(String id, Point position, double actionPeriod, double animationPeriod, int resourceLimit, List<PImage> images) {
         return new Entity(EntityKind.DUDE_FULL, id, position, images, resourceLimit, 0, actionPeriod, animationPeriod, 0, 0);
     }
+
+    public static Entity createDemon(String id, Point position, double actionPeriod, double animationPeriod, int health, List<PImage> images){
+        return new Entity(EntityKind.DEMON, id, position, images,0,0,actionPeriod,animationPeriod,health,0 );
+    }
+
 }

@@ -120,6 +120,15 @@ public final class WorldModel {
         }
     }
 
+    private void parseDemon(String[] properties, Point pt, String id, ImageStore imageStore) {
+        double animationPeriod = Double.parseDouble(properties[0]);
+        double actionPeriod = Double.parseDouble(properties[1]);
+
+        Entity demon = Entity.createDemon(id, pt, actionPeriod, animationPeriod, 0, imageStore.getImageList(Entity.DEMON_KEY));
+
+        this.tryAddEntity(demon);
+    }
+
     private void parseTree(String[] properties, Point pt, String id, ImageStore imageStore) {
         if (properties.length == Entity.TREE_NUM_PROPERTIES) {
             Entity entity = Entity.createTree(id, pt, Double.parseDouble(properties[Entity.TREE_ACTION_PERIOD_IDX]), Double.parseDouble(properties[Entity.TREE_ANIMATION_PERIOD_IDX]), Integer.parseInt(properties[Entity.TREE_HEALTH_IDX]), imageStore.getImageList(Entity.TREE_KEY));
@@ -197,6 +206,7 @@ public final class WorldModel {
                 case Entity.TREE_KEY -> this.parseTree(properties, pt, id, imageStore);
                 case Entity.SAPLING_KEY -> this.parseSapling(properties, pt, id, imageStore);
                 case Entity.STUMP_KEY -> this.parseStump(properties, pt, id, imageStore);
+                case Entity.DEMON_KEY -> this.parseDemon(properties,pt,id,imageStore);
                 default -> throw new IllegalArgumentException("Entity key is unknown");
             }
         }else{
