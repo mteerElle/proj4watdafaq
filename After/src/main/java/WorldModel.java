@@ -2,7 +2,8 @@ import processing.core.PApplet;
 import processing.core.PImage;
 
 import java.util.*;
-
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 /**
  * Represents the 2D World in which this simulation is running.
  * Keeps track of the size of the world, the background image for each
@@ -341,6 +342,19 @@ public final class WorldModel {
 
         this.addEntity(entity);
     }
+
+    public static final int MAX_SPAWN_TRIES = 100;
+    public Optional<Point> findOpenPoint() {
+        for (int i=0;i<MAX_SPAWN_TRIES;i++) {
+            Point p = new Point(Functions.getIntFromRange(this.numCols, 0),
+                    Functions.getIntFromRange(this.numRows, 0));
+            if (!this.isOccupied(p)) {
+                return Optional.of(p);
+            }
+        }
+        return Optional.empty();
+    }
+
 
     /**
      * Helper method for testing. Don't move or modify this method.

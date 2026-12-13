@@ -15,9 +15,9 @@ public abstract class ActiveAnimatedEntity extends Entity implements Active, Ani
     private final double animationPeriod;
 
     public ActiveAnimatedEntity(String id, Point position, List<PImage> images, double actionPeriod, double animationPeriod) {
-       super(id, position, images);
-       this.actionPeriod = actionPeriod;
-       this.animationPeriod = animationPeriod;
+        super(id, position, images);
+        this.actionPeriod = actionPeriod;
+        this.animationPeriod = animationPeriod;
     }
 
     @Override

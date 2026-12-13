@@ -53,6 +53,8 @@ public class Entity {
     public static final String DEMON_KEY = "demon";
     //im simply gon skip the rest and put it straight into worldmodel bc im tired
 
+    public static final String GATE_KEY = "gate";
+
     // Instance variables
     private final EntityKind kind;
     private final String id;
@@ -457,6 +459,7 @@ public class Entity {
      * @param images Images to use for the Obstacle.
      * @return a new Entity whose type is Obstacle.
      */
+
     public static Entity createObstacle(String id, Point position, double animationPeriod, List<PImage> images) {
         return new Entity(EntityKind.OBSTACLE, id, position, images, 0, 0, 0, animationPeriod, 0, 0);
     }
@@ -545,6 +548,11 @@ public class Entity {
 
     public static Entity createDemon(String id, Point position, double actionPeriod, double animationPeriod, int health, List<PImage> images){
         return new Entity(EntityKind.DEMON, id, position, images,0,0,actionPeriod,animationPeriod,health,0 );
+    }
+
+    public static Entity createGate(String id, Point position, List<PImage> images) {
+        return new Entity(EntityKind.GATE, id, position, images,
+                0, 0, 0, 0, 0, 0);
     }
 
 }

@@ -43,6 +43,11 @@ public final class VirtualWorld extends PApplet {
         this.scheduler = new EventScheduler();
         this.startTimeMillis = System.currentTimeMillis();
         this.scheduleActions(this.world, this.scheduler, this.imageStore);
+
+        System.out.println("World: " + (world != null));
+        System.out.println("ImageStore: " + (imageStore != null));
+        System.out.println("View: " + (view != null));
+        System.out.println("Entities: " + world.getEntities().size());
     }
 
     public void draw() {
@@ -59,14 +64,20 @@ public final class VirtualWorld extends PApplet {
     // Just for debugging and for P5
     // Be sure to refactor this method as appropriate
     public void mousePressed() {
-        Point pressed = mouseToPoint();
-        System.out.println("CLICK! " + pressed.x + ", " + pressed.y);
+        int col = mouseX / TILE_WIDTH;
+        int row = mouseY / TILE_HEIGHT;
 
-        Optional<Entity> entityOptional = world.getOccupant(pressed);
-        if (entityOptional.isPresent()) {
-            Entity entity = entityOptional.get();
-            System.out.println(entity.getId() + ": " + entity.getKind() + " : " + entity.getHealth());
-        }
+        Point position = new Point(col, row);
+
+        // Create a gate at the clicked location
+        Entity gate = Entity.createGate(
+                "gate",
+                position,
+                imageStore.getImageList(Entity.GATE_KEY)
+        );
+
+        // Add the gate to the world
+        world.tryAddEntity(gate);
 
     }
 
