@@ -1,0 +1,42 @@
+Our idea is that whenever a person clicks, a gate appears. A monster/demon entity spawns and starts to go directly to the nearest humans. It looks scary and kills people (removes them from the world).
+
+12/7 - drew babylonian demon, tried and failed to understand code
+
+12/11 at 6 pm: AFTER CODE : Adding the gate works in the after.
+I first looked in all the files and tried to understand the code.
+At first I wasn’t sure where to start but I decided to look in some of the world files to see how to change the background and world.
+I ended up finding a method in the VirtualWorld called mousePressed and
+I modified the method so that it adds a gate on the mouse click.
+Then I added the implementation of checking if the event will affect more than half the world.
+I ran into the problem here because I wasn’t sure how to check if more than half the world is
+covered in gates. I solved this by having a boolean array and count variable keep track of
+which tiles are changed. If it covers more than half the world, the gate doesn’t appear on the
+mouse click and it prints a message to the console.
+
+At 8 pm: Then I worked on the demon spawning.
+It finds a random point and spawns the demon there, then the demon goes after the nearest
+dude and removes it. The only thing is that the demon image I chose is kind of faint
+but it just looks like a ghost kind of. You might have to shift the world to see how it
+appeared in a different spot. I decided to model it after the Fairy class because it
+seemed like the closest implementation, so I just copied the fairy code into the Demon class
+file and changed it so that the demon moves to and removes a dude from the world.
+Because I modeled it after the fairy class, I didn’t run into many problems with
+spawning the demon since I just changed some code to make it work how I wanted.
+
+Observations I noticed about the After setup was that each
+class extended another one, so it was tricky at first to keep track of what I should edit.
+However, I ended up only editing the VirtualWorld and WorldModel classes, as well as creating a
+demon class. I figured out that I should edit VirtualWorld after finding the mousePressed method.
+In WorldModel, I just made one helper method, and the Demon class was created as an entity.
+For After, the object oriented design made it easier to see inheritance and have super in
+ the constructors. Additionally, you can override methods if needed from a superclass.
+ I did not see any extending of a class in Before.
+
+
+12/12 6- 9
+Before Code: Basically I was trying to understand how all the
+classes merge together and connect to each other, and since we were modelling demon after fairy,
+essentially what i did was copy whatever methods mentioned fairy and replaced it with demon,
+plus we alters the action a little bit, instead of stumps it was people
+
+12/12 9- 10 hauled to get the gate part done before due time in before
